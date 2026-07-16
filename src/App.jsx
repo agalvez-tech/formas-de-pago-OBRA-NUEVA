@@ -122,9 +122,9 @@ export default function App() {
           </label>
           {tieneReserva ? (
             <div className="field">
-              <label>Importe de la reserva, sin IVA (€)</label>
-              <input type="number" min="0" value={reservaImporte} onChange={(e) => setReservaImporte(e.target.value)} placeholder="Ej. 4545.45" />
-              <span className="hint">El resto hasta el {pctBucket1}% se asigna automáticamente a Contrato.</span>
+              <label>Importe de la reserva, IVA incluido (€)</label>
+              <input type="number" min="0" value={reservaImporte} onChange={(e) => setReservaImporte(e.target.value)} placeholder="Ej. 5000" />
+              <span className="hint">Introduce el importe total que paga el cliente por la reserva (con IVA). El resto hasta el {pctBucket1}% se asigna automáticamente a Contrato.</span>
             </div>
           ) : (
             <span className="hint">Sin reserva: se pasa directamente a Contrato ({pctBucket1}% completo) al firmar el contrato de compraventa.</span>

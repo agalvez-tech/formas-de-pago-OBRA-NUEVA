@@ -16,7 +16,7 @@ function withIva(base, ivaPct) {
  * @param {number} params.precioVivienda - Precio sin IVA de la vivienda
  * @param {number} params.precioAdicional - Precio sin IVA adicional (garaje/trastero), opcional
  * @param {number} params.ivaPct - % IVA a aplicar (por defecto 10)
- * @param {number|null} params.reservaImporte - Importe de la reserva sin IVA (opcional, null/0 = sin reserva)
+ * @param {number|null} params.reservaImporte - Importe de la reserva, IVA INCLUIDO (opcional, null/0 = sin reserva)
  * @param {number} params.pctBucket1 - % del precio correspondiente a Reserva+Contrato (por defecto 10)
  * @param {number} params.pctBucket2 - % del precio correspondiente al Aplazado (por defecto 10)
  * @param {number} params.numCuotas - Número de cuotas en las que se divide el Aplazado
@@ -36,7 +36,9 @@ export function calcularFormaPago({
   const bucket1Base = round2(totalBase * (pctBucket1 / 100));
   const bucket2Base = round2(totalBase * (pctBucket2 / 100));
 
-  let reservaBase = round2(Number(reservaImporte) || 0);
+  // La reserva se introduce IVA INCLUIDO; se pasa a base para casarla con el resto de tramos (en base).
+  const reservaConIva = round2(Number(reservaImporte) || 0);
+  let reservaBase = round2(reservaConIva / (1 + ivaPct / 100));
   let reservaExcedeBucket = false;
   if (reservaBase > bucket1Base) {
     reservaExcedeBucket = true;
