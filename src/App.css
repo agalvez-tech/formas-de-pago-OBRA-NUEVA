@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --orange: #cf731b;
+  --black: #171513;
+  --gray: #666666;
+  --lightgray: #f5f5f5;
+  --border: #e5e0da;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #faf8f5;
+  color: var(--black);
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+}
+
+.brandbar {
+  padding: 32px 4px 20px;
+  border-bottom: 3px solid var(--orange);
+  margin-bottom: 28px;
+}
+
+.wordmark {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.wordmark .orange { color: var(--orange); }
+
+.subtitle {
+  color: var(--gray);
+  font-size: 14px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 26px 28px;
+}
+
+.panel h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--black);
+  border-bottom: 2px solid var(--orange);
+  padding-bottom: 6px;
+  margin: 26px 0 14px;
+}
+.panel h2:first-of-type { margin-top: 0; }
+
+.panel h3 {
+  font-size: 14px;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 22px 0 8px;
+}
+
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; flex: 1; }
+.field-row { display: flex; gap: 14px; }
+.field-row.advanced { align-items: flex-end; }
+
+label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--gray);
+}
+
+input[type="text"], input[type="number"], input:not([type]) {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-size: 14.5px;
+  font-family: inherit;
+  color: var(--black);
+  background: #fff;
+}
+input:focus { outline: none; border-color: var(--orange); }
+input:disabled { background: var(--lightgray); color: var(--gray); }
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--black);
+  margin: 6px 0 12px;
+  cursor: pointer;
+}
+.checkbox-row input { width: 16px; height: 16px; accent-color: var(--orange); }
+
+.hint {
+  font-size: 12px;
+  color: var(--gray);
+  font-style: italic;
+}
+
+.link-toggle {
+  background: none;
+  border: none;
+  color: var(--orange);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.empty-state { color: var(--gray); font-size: 14px; }
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  margin-bottom: 6px;
+}
+.summary-table th {
+  background: var(--black);
+  color: #fff;
+  text-align: left;
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.summary-table th:not(:first-child), .summary-table td:not(:first-child) { text-align: right; }
+.summary-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.summary-table tbody tr:nth-child(even) { background: var(--lightgray); }
+.summary-table .total-row td {
+  font-weight: 700;
+  border-top: 2px solid var(--black);
+  background: #fff;
+}
+.summary-table .total-row td:last-child { color: var(--orange); }
+
+.cuotas-scroll { max-height: 260px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; }
+.cuotas-scroll .summary-table th { position: sticky; top: 0; }
+
+.warning {
+  background: #fff6ec;
+  border-left: 4px solid var(--orange);
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #8a4d10;
+  margin: 12px 0;
+  border-radius: 4px;
+}
+
+.btn-download {
+  width: 100%;
+  margin-top: 18px;
+  background: var(--orange);
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+.btn-download:hover { background: #b5630f; }
+.btn-download:disabled { background: #d9b98d; cursor: not-allowed; }
+
+.footpage {
+  text-align: center;
+  color: var(--gray);
+  font-size: 11.5px;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
