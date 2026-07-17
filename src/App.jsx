@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { calcularFormaPago, round2 } from "./calc";
 import { generarFormaPagoDocx } from "./wordExport";
+import { generarFormaPagoPdf } from "./pdfExport";
 import "./App.css";
 
 const fmtEUR = (n) =>
@@ -29,6 +30,7 @@ export default function App() {
 
   const [showAvanzado, setShowAvanzado] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [downloadingPdf, setDownloadingPdf] = useState(false);
 
   const pctBucket3 = round2(100 - num(pctBucket1) - num(pctBucket2));
   const precioValido = num(precioVivienda) > 0;
@@ -62,6 +64,25 @@ export default function App() {
       });
     } finally {
       setDownloading(false);
+    }
+  };
+
+  const handleDescargarPdf = async () => {
+    if (!resultado) return;
+    setDownloadingPdf(true);
+    try {
+      const fechaTexto = new Date().toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" });
+      generarFormaPagoPdf({
+        promocion,
+        referencia,
+        cliente,
+        fechaTexto,
+        ivaPct: num(ivaPct),
+        numCuotas: Math.max(1, Math.floor(num(numCuotas) || 1)),
+        resultado,
+      });
+    } finally {
+      setDownloadingPdf(false);
     }
   };
 
@@ -274,9 +295,14 @@ export default function App() {
                 </p>
               )}
 
-              <button type="button" className="btn-download" onClick={handleDescargar} disabled={downloading}>
-                {downloading ? "Generando…" : "⬇ Descargar Word"}
-              </button>
+              <div className="download-row">
+                <button type="button" className="btn-download" onClick={handleDescargar} disabled={downloading}>
+                  {downloading ? "Generando…" : "⬇ Descargar Word"}
+                </button>
+                <button type="button" className="btn-download btn-download-secondary" onClick={handleDescargarPdf} disabled={downloadingPdf}>
+                  {downloadingPdf ? "Generando…" : "⬇ Descargar PDF"}
+                </button>
+              </div>
             </>
           )}
         </section>
